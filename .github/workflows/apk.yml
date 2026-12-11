@@ -1,0 +1,51 @@
+# Quem compila o APK é aqui, não a máquina de ninguém.
+#
+# Não há Java nem SDK do Android no computador do dono, e instalar os dois
+# para gerar um arquivo por semana não se paga. O GitHub tem os dois
+# prontos: cada push na main gera o APK, e cada tag publica ele no Releases,
+# que é de onde o celular do restaurante baixa.
+#
+# Nada disso toca a Vercel: o APK não entra no site e não ocupa o deploy.
+
+name: APK
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  workflow_dispatch:
+
+jobs:
+  montar:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: android-actions/setup-android@v3
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      # debug e não release: o release sem assinatura não instala, e a
+      # assinatura de verdade só faz falta na Play Store, que ficou para
+      # depois -- cinco restaurantes recebem o APK na mão.
+      - name: Montar o APK
+        run: gradle assembleDebug --no-daemon
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: menufacil-celular
+          path: app/build/outputs/apk/debug/app-debug.apk
+
+      - name: Publicar no Releases
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: app/build/outputs/apk/debug/app-debug.apk

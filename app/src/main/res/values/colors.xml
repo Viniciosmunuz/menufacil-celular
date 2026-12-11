@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- as mesmas cores da marca: o laranja do MenuFácil sobre branco -->
+    <color name="marca">#F9680B</color>
+    <color name="fundo">#FFFFFF</color>
+    <color name="texto">#1D2026</color>
+    <color name="apagado">#6B7280</color>
+</resources>
