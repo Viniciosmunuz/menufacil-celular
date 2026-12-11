@@ -24,12 +24,16 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: "17"
 
-      - uses: android-actions/setup-android@v3
+      # Sem `setup-android`: a imagem do Ubuntu já traz o SDK com as
+      # licenças aceitas, e a action trocava ele por uma versão nova das
+      # ferramentas de linha de comando que travava no aceite -- foi onde o
+      # primeiro build morreu, 16 segundos depois de começar, despejando o
+      # texto das licenças.
 
       - uses: gradle/actions/setup-gradle@v4
 
