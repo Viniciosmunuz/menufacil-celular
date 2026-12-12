@@ -129,6 +129,15 @@
                     android:text="Testar" />
             </LinearLayout>
 
+            <!-- a volta para o painel: esta tela é a segunda, e sem o botão
+                 só o gesto de voltar traria ele de novo -->
+            <Button
+                android:id="@+id/botao_painel"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginTop="12dp"
+                android:text="Abrir o painel" />
+
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"

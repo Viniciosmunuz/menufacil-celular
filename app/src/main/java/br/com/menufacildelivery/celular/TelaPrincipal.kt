@@ -21,12 +21,15 @@ import kotlinx.coroutines.withContext
 import androidx.lifecycle.lifecycleScope
 
 /**
- * A única tela.
+ * Os ajustes do aparelho: a conta, a impressora e o botão de ligar.
  *
- * O aplicativo é a impressora, não o painel: quem mostra os pedidos é o
- * site, no navegador. Aqui só tem o que precisa existir para o papel sair
- * sozinho -- a conta, a impressora e o botão de ligar. Duas telas de
- * pedidos para manter seria o começo de um segundo painel.
+ * Era a única tela, quando o aplicativo só imprimia. Agora ele abre o
+ * painel ([TelaDoPainel]) e esta fica atrás, para o que o painel do site
+ * não tem como ajustar -- qual impressora Bluetooth é a do balcão.
+ *
+ * Tela de pedido continua não existindo aqui, de propósito: quem mostra
+ * pedido é o painel, e um segundo painel feito em Kotlin envelheceria a
+ * cada mudança no MenuFácil.
  */
 class TelaPrincipal : AppCompatActivity() {
 
@@ -59,8 +62,14 @@ class TelaPrincipal : AppCompatActivity() {
         tela.botaoImpressora.setOnClickListener { escolherImpressora() }
         tela.botaoLigar.setOnClickListener { ligarOuDesligar() }
         tela.botaoTeste.setOnClickListener { imprimirTeste() }
+        tela.botaoPainel.setOnClickListener { TelaDoPainel.abrir(this) }
 
         desenhar()
+
+        // quem já entrou cai direto no painel: o aplicativo é o painel, e
+        // estes ajustes são a segunda tela. Só na abertura -- voltando do
+        // painel, esta tela fica, senão não haveria como sair dela.
+        if (estadoSalvo == null && memoria.token != null) TelaDoPainel.abrir(this)
     }
 
     override fun onStart() {
@@ -123,6 +132,10 @@ class TelaPrincipal : AppCompatActivity() {
                 memoria.restaurante = entrada.restaurante
                 tela.campoSenha.setText("")
                 desenhar()
+                // a senha vai junto só nesta passagem: o painel do site tem
+                // a sua própria entrada, e sem isto o dono digitaria duas
+                // vezes. Dali em diante o cookie resolve.
+                TelaDoPainel.abrir(this@TelaPrincipal, email, senha)
             } catch (escolha: Servidor.EscolhaDeRestaurante) {
                 perguntarRestaurante(escolha.opcoes)
             } catch (erro: Servidor.ErroDoServidor) {
@@ -203,12 +216,13 @@ class TelaPrincipal : AppCompatActivity() {
                             "",
                             "Teste de impressao",
                             memoria.restaurante,
+                            "Papel: " + memoria.papelMm + " mm",
                             "",
                             "Acentos: ação, pão, açaí, José",
                             "Se a linha acima saiu certa, a",
                             "impressora fala portugues.",
                         ),
-                        80,
+                        memoria.papelMm,
                     )
                 }
                 aviso("Mandei a página de teste.")

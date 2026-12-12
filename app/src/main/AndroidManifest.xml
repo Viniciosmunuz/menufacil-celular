@@ -39,6 +39,13 @@
             </intent-filter>
         </activity>
 
+        <!-- o painel do site dentro do aplicativo; a impressao continua
+             no servico, que nao depende desta tela estar aberta -->
+        <activity
+            android:name=".TelaDoPainel"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+
         <service
             android:name=".ServicoDaFila"
             android:exported="false"

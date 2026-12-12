@@ -35,6 +35,18 @@ class Memoria(contexto: Context) {
         get() = caixa.getBoolean("ligado", false)
         set(valor) = caixa.edit().putBoolean("ligado", valor).apply()
 
+    /**
+     * A largura da bobina, como o painel do restaurante diz: 80 ou 58.
+     *
+     * Quem manda é o servidor, que já entrega a via quebrada na medida
+     * certa -- isto aqui é cópia, guardada só para a página de teste sair
+     * na mesma largura dos pedidos. Sem ela o teste mentia: saía sempre em
+     * 80, mesmo com o painel em 58.
+     */
+    var papelMm: Int
+        get() = caixa.getInt("papel_mm", 80)
+        set(valor) = caixa.edit().putInt("papel_mm", valor).apply()
+
     /** a última coisa que aconteceu, para a tela e a notificação contarem */
     var recado: String
         get() = caixa.getString("recado", "").orEmpty()

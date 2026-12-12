@@ -114,6 +114,8 @@ class ServicoDaFila : Service() {
             try {
                 val fila = Servidor.fila(token, memoria.impressoraNome.ifBlank { null })
                 errosSeguidos = 0
+                // guardada para a página de teste sair na mesma largura
+                memoria.papelMm = fila.papelMm
 
                 if (fila.pedidos.isEmpty()) {
                     contar("Esperando pedido")
