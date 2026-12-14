@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!-- O splash do sistema, do Android 12 em diante.
+     Branco e com a mesma cupula da nossa tela de carregamento, para as
+     duas aberturas parecerem uma so. Antes o sistema punha o icone do
+     aplicativo, o laranja de cartao, e o salto era visivel. -->
+<resources>
+    <style name="Tema.MenuFacil" parent="Theme.MaterialComponents.Light.NoActionBar">
+        <item name="colorPrimary">@color/marca</item>
+        <item name="colorPrimaryDark">@color/marca</item>
+        <item name="colorAccent">@color/marca</item>
+        <item name="android:colorBackground">@color/fundo</item>
+        <item name="android:statusBarColor">@color/fundo</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:navigationBarColor">@color/fundo</item>
+        <item name="materialButtonStyle">@style/Botao.MenuFacil</item>
+
+        <item name="android:windowSplashScreenBackground">@color/fundo</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/splash_logo</item>
+    </style>
+</resources>
