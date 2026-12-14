@@ -1,13 +1,12 @@
 #!/usr/bin/env bash
 # As telas do aplicativo, fotografadas num emulador.
 #
-# O que da para fotografar aqui: a abertura, a entrada (que e a pagina do
-# proprio site) e a tela da impressora. O painel logado NAO da: seria
-# preciso a conta do dono, e a senha dele nao entra neste repositorio.
+# O painel logado NAO entra aqui: seria preciso a conta do dono, e a senha
+# dele nao entra neste repositorio.
 #
 # O registro.txt vai junto de proposito. O log do Actions so abre com
 # conta no GitHub, entao sem ele nao da para saber por que uma foto saiu
-# errada, nem se o aplicativo quebrou ao reabrir.
+# errada, nem se o aplicativo quebrou.
 set -u
 
 PACOTE=br.com.menufacildelivery.celular
@@ -35,8 +34,12 @@ quebrou() {
   fi
 }
 
-# o emulador apaga a tela sozinho, e a foto sai da area de trabalho em vez
-# do aplicativo: foi o que aconteceu nas duas primeiras rodadas
+# Como root o adb abre tela que nao e exportada. Serve so para a foto: a
+# TelaDaImpressora continua fechada para outros aplicativos num celular de
+# verdade, e era isso que o SecurityException das rodadas passadas provava.
+adb root >/dev/null 2>&1 && adb wait-for-device
+
+# o emulador apaga a tela sozinho, e a foto sai da area de trabalho
 adb shell svc power stayon true
 adb shell input keyevent KEYCODE_WAKEUP
 
@@ -62,10 +65,8 @@ quebrou
 
 anotar ""
 anotar "4. a tela da impressora"
-# nao e exportada: o adb e barrado de proposito, e o SecurityException
-# abaixo e o esperado, nao defeito do aplicativo
 adb shell am start -n "$PACOTE/.TelaDaImpressora" 2>&1 | tail -3 | tee -a "$REGISTRO"
-sleep 3
+sleep 4
 foto 4-impressora
 
 anotar ""
@@ -74,8 +75,6 @@ adb shell am force-stop "$PACOTE"
 sleep 2
 adb logcat -c
 adb shell am start -n "$PACOTE/.TelaDoPainel" 2>&1 | tee -a "$REGISTRO"
-# quem esta na frente, de dois em dois segundos: se o aplicativo aparecer
-# e sumir, da para ver a hora exata em vez de adivinhar
 for i in 1 2 3 4 5 6 7 8 9 10 11 12 13 14; do
   sleep 2
   anotar "  $((i * 2))s: $(naFrente)"
@@ -84,28 +83,27 @@ foto 5-reabrindo
 quebrou
 
 anotar ""
-
-anotar ""
 anotar "6. o emoji2 saiu mesmo do APK?"
 AAPT=$(ls "$ANDROID_HOME"/build-tools/*/aapt2 2>/dev/null | tail -1)
 if [ -n "$AAPT" ]; then
   if "$AAPT" dump xmltree --file AndroidManifest.xml menu-facil-celular.apk 2>/dev/null | grep -qi "EmojiCompatInitializer"; then
-    anotar "  NAO: o EmojiCompatInitializer continua declarado no manifesto"
+    anotar "  NAO: o EmojiCompatInitializer continua no manifesto"
   else
     anotar "  SIM: nao ha EmojiCompatInitializer no manifesto do APK"
   fi
-  anotar "  providers declarados:"
-  "$AAPT" dump xmltree --file AndroidManifest.xml menu-facil-celular.apk 2>/dev/null | grep -A2 -i "E: provider" | grep -i "name" | tee -a "$REGISTRO"
-else
-  anotar "  (aapt2 nao encontrado)"
 fi
 
 anotar ""
-anotar "7. quem esta segurando o provedor de fontes do Google"
-adb shell dumpsys activity providers 2>/dev/null | grep -B3 -A20 "fonts.provider.FontsProvider" | grep -iE "Client|Connections|package|authority|fonts" | head -20 | tee -a "$REGISTRO"
+anotar "7. quem esta ligado ao provedor de fontes do Google"
+adb shell dumpsys activity providers 2>/dev/null | grep -A 30 "ContentProviderRecord.*FontsProvider" | head -32 | tee -a "$REGISTRO"
 
-anotar "o que o aplicativo disse ao longo do caminho:"
-adb logcat -d 2>/dev/null | grep -iE "menufacildelivery|AndroidRuntime|chromium" | grep -viE "AppsFilter|NetworkFactory|ConnectivityService" | tail -30 | tee -a "$REGISTRO"
+anotar ""
+anotar "8. o emulador andou matando quem?"
+adb logcat -d 2>/dev/null | grep -E "ActivityManager: Killing|lowmemorykiller" | tail -25 | tee -a "$REGISTRO"
+
+anotar ""
+anotar "9. quanta memoria o emulador tem"
+adb shell cat /proc/meminfo 2>/dev/null | head -3 | tee -a "$REGISTRO"
 
 anotar ""
 anotar "pronto"
