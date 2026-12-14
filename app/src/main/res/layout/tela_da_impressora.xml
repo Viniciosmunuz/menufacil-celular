@@ -24,56 +24,17 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
             android:layout_marginBottom="28dp"
-            android:text="Os pedidos saem na impressora Bluetooth, sozinhos."
+            android:text="A impressora deste celular."
             android:textColor="@color/apagado"
             android:textSize="15sp" />
 
-        <!-- ENTRAR: a mesma conta do painel, como no Menu Fácil PC -->
-        <LinearLayout
-            android:id="@+id/bloco_login"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical">
-
-            <EditText
-                android:id="@+id/campo_email"
-                android:layout_width="match_parent"
-                android:layout_height="56dp"
-                android:autofillHints="emailAddress"
-                android:hint="E-mail do painel"
-                android:inputType="textEmailAddress"
-                android:textColor="@color/texto"
-                android:textColorHint="@color/apagado" />
-
-            <EditText
-                android:id="@+id/campo_senha"
-                android:layout_width="match_parent"
-                android:layout_height="56dp"
-                android:layout_marginTop="12dp"
-                android:autofillHints="password"
-                android:hint="Senha"
-                android:inputType="textPassword"
-                android:textColor="@color/texto"
-                android:textColorHint="@color/apagado" />
-
-            <Button
-                android:id="@+id/botao_entrar"
-                android:layout_width="match_parent"
-                android:layout_height="56dp"
-                android:layout_marginTop="20dp"
-                android:backgroundTint="@color/marca"
-                android:text="Entrar"
-                android:textColor="#FFFFFF"
-                android:textStyle="bold" />
-        </LinearLayout>
-
-        <!-- JÁ ENTROU: impressora, situação e o botão que liga tudo -->
+        <!-- A impressora deste celular: o unico ajuste que o painel do site nao
+             tem como mostrar, porque e coisa do aparelho e nao da conta -->
         <LinearLayout
             android:id="@+id/bloco_aparelho"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:visibility="gone">
+            android:orientation="vertical">
 
             <TextView
                 android:layout_width="wrap_content"

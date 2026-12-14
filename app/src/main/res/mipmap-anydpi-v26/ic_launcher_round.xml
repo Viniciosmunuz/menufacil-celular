@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- O icone do Android 8 para ca vem em duas camadas, e a cada celular o
+     sistema recorta no formato que ele usa: circulo, quadrado arredondado,
+     gota. Por isso a arte entra a 85% na camada da frente; cheia, a
+     mascara comeria a borda da cupula.
+
+     O fundo e branco solido, o mesmo do icone do site quando o dono salva
+     o MenuFacil na tela inicial. -->
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@color/fundo" />
+    <foreground android:drawable="@mipmap/ic_launcher_foreground" />
+</adaptive-icon>
