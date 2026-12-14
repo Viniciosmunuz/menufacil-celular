@@ -283,7 +283,8 @@ class TelaDoPainel : AppCompatActivity() {
     }
 
     /**
-     * A ponte com a página. Um método só, e ele não entrega nada: recebe.
+     * A ponte com a página. Dois métodos, e nenhum deles entrega nada:
+     * os dois só recebem uma ordem.
      *
      * Só o MenuFácil alcança ela -- qualquer outro endereço sai para o
      * navegador do celular antes de carregar. Ainda assim a origem é
@@ -294,6 +295,23 @@ class TelaDoPainel : AppCompatActivity() {
         fun token(json: String) {
             runOnUiThread {
                 if (ehNosso(android.net.Uri.parse(tela.painel.url.orEmpty()).host)) guardarToken(json)
+            }
+        }
+
+        /**
+         * O botão "Impressora deste celular", no cartão de Ajustes.
+         *
+         * Sem ele a tela da impressora era um beco: a da primeira vez não
+         * volta, e o aviso na barra só aparece com a impressão parada. Para
+         * trocar de impressora com tudo funcionando era preciso desinstalar
+         * o aplicativo.
+         */
+        @JavascriptInterface
+        fun ajustes() {
+            runOnUiThread {
+                if (ehNosso(android.net.Uri.parse(tela.painel.url.orEmpty()).host)) {
+                    TelaDaImpressora.abrir(this@TelaDoPainel)
+                }
             }
         }
     }
