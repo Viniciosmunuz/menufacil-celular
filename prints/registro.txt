@@ -1,0 +1,96 @@
+instalando do zero, como num celular novo
+Performing Streamed Install
+Success
+
+1. abertura (splash do sistema + nossa tela de carregamento)
+Starting: Intent { cmp=br.com.menufacildelivery.celular/.TelaDoPainel }
+  foto: prints/1-abrindo.png (12408 bytes) tela=br.com.menufacildelivery.celular/.TelaDoPainel
+  foto: prints/2-carregando.png (12408 bytes) tela=br.com.menufacildelivery.celular/.TelaDoPainel
+
+3. entrar: a pagina do site dentro do aplicativo
+  foto: prints/3-entrar.png (10195 bytes) tela=br.com.menufacildelivery.celular/.TelaDoPainel
+
+4. a tela da impressora
+Starting: Intent { cmp=br.com.menufacildelivery.celular/.TelaDaImpressora }
+
+Exception occurred while executing 'start':
+java.lang.SecurityException: Permission Denial: starting Intent { flg=0x10000000 cmp=br.com.menufacildelivery.celular/.TelaDaImpressora } from null (pid=4769, uid=2000) not exported from uid 10192
+	at com.android.server.wm.ActivityTaskSupervisor.checkStartAnyActivityPermission(ActivityTaskSupervisor.java:1136)
+	at com.android.server.wm.ActivityStarter.executeRequest(ActivityStarter.java:1069)
+	at com.android.server.wm.ActivityStarter.execute(ActivityStarter.java:742)
+	at com.android.server.wm.ActivityTaskManagerService.startActivityAsUser(ActivityTaskManagerService.java:1288)
+	at com.android.server.wm.ActivityTaskManagerService.startActivityAsUser(ActivityTaskManagerService.java:1239)
+	at com.android.server.am.ActivityManagerService.startActivityAsUserWithFeature(ActivityManagerService.java:3248)
+	at com.android.server.am.ActivityManagerShellCommand.runStartActivity(ActivityManagerShellCommand.java:724)
+	at com.android.server.am.ActivityManagerShellCommand.onCommand(ActivityManagerShellCommand.java:233)
+	at com.android.modules.utils.BasicShellCommandHandler.exec(BasicShellCommandHandler.java:97)
+	at android.os.ShellCommand.exec(ShellCommand.java:38)
+	at com.android.server.am.ActivityManagerService.onShellCommand(ActivityManagerService.java:9697)
+	at android.os.Binder.shellCommand(Binder.java:1068)
+	at android.os.Binder.onTransact(Binder.java:888)
+	at android.app.IActivityManager$Stub.onTransact(IActivityManager.java:5267)
+	at com.android.server.am.ActivityManagerService.onTransact(ActivityManagerService.java:2720)
+	at android.os.Binder.execTransactInternal(Binder.java:1344)
+	at android.os.Binder.execTransact(Binder.java:1275)
+  foto: prints/4-impressora.png (10195 bytes) tela=br.com.menufacildelivery.celular/.TelaDoPainel
+
+5. fechar e abrir de novo, ainda sem login
+Starting: Intent { cmp=br.com.menufacildelivery.celular/.TelaDoPainel }
+  foto: prints/5-reabrindo.png (205805 bytes) tela=com.google.android.apps.nexuslauncher/.NexusLauncherActivity
+
+o que o aplicativo disse ao longo do caminho:
+12-14 15:07:54.681   524  1819 I AppsFilter: interaction: PackageSetting{6a5c431 br.com.menufacildelivery.celular/10192} -> PackageSetting{9c762bf com.google.android.apps.youtube.music/10156} BLOCKED
+12-14 15:07:54.681   524  1819 I AppsFilter: interaction: PackageSetting{6a5c431 br.com.menufacildelivery.celular/10192} -> PackageSetting{8b56d8c com.android.bluetoothmidiservice/10108} BLOCKED
+12-14 15:07:54.681   524  1819 I AppsFilter: interaction: PackageSetting{6a5c431 br.com.menufacildelivery.celular/10192} -> PackageSetting{2e87cd5 com.android.storagemanager.auto_generated_rro_product__/10026} BLOCKED
+12-14 15:07:54.681   524  1819 I AppsFilter: interaction: PackageSetting{6a5c431 br.com.menufacildelivery.celular/10192} -> PackageSetting{4c43cea com.google.android.cellbroadcastreceiver/10191} BLOCKED
+12-14 15:07:54.681   524  1819 I AppsFilter: interaction: PackageSetting{6a5c431 br.com.menufacildelivery.celular/10192} -> PackageSetting{9196bdb com.android.phone.auto_generated_rro_product__/10061} BLOCKED
+12-14 15:07:54.681   524  1819 I AppsFilter: interaction: PackageSetting{6a5c431 br.com.menufacildelivery.celular/10192} -> PackageSetting{511d678 android.auto_generated_rro_product__/10069} BLOCKED
+12-14 15:07:54.681   524  1819 I AppsFilter: interaction: PackageSetting{6a5c431 br.com.menufacildelivery.celular/10192} -> PackageSetting{c11151 com.android.internal.systemui.navbar.gestural_narrow_back/10052} BLOCKED
+12-14 15:07:54.681   524  1819 I AppsFilter: interaction: PackageSetting{6a5c431 br.com.menufacildelivery.celular/10192} -> PackageSetting{b213db6 com.google.android.inputmethod.latin/10145} BLOCKED
+12-14 15:07:54.681   524  1819 I AppsFilter: interaction: PackageSetting{6a5c431 br.com.menufacildelivery.celular/10192} -> PackageSetting{eb8eab7 android.auto_generated_rro_vendor__/10075} BLOCKED
+12-14 15:07:54.681   524  1819 I AppsFilter: interaction: PackageSetting{6a5c431 br.com.menufacildelivery.celular/10192} -> PackageSetting{cc9e224 com.google.android.apps.restore/10120} BLOCKED
+12-14 15:07:55.073   524   552 I ActivityManager: Start proc 5275:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i1 for  {br.com.menufacildelivery.celular/org.chromium.content.app.SandboxedProcessService0:0}
+12-14 15:07:55.543   524   914 D ConnectivityService: requestNetwork for uid/pid:10192/5203 activeRequest: null callbackRequest: 136 [NetworkRequest [ REQUEST id=137, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: br.com.menufacildelivery.celular UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+12-14 15:07:55.544   524   757 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=137, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: br.com.menufacildelivery.celular UnderlyingNetworks: Null] ]
+12-14 15:07:55.544   524   757 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=137, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: br.com.menufacildelivery.celular UnderlyingNetworks: Null] ]
+12-14 15:07:55.544   524   757 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=137, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: br.com.menufacildelivery.celular UnderlyingNetworks: Null] ]
+12-14 15:07:55.544   524   757 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=137, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: br.com.menufacildelivery.celular UnderlyingNetworks: Null] ]
+12-14 15:07:55.888   524  1948 D CoreBackPreview: Window{4c39fc8 u0 br.com.menufacildelivery.celular/br.com.menufacildelivery.celular.TelaDoPainel}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@40c584b, mPriority=0, mIsAnimationCallback=false}
+12-14 15:07:56.429   524   574 I AppsFilter: interaction: PackageSetting{6a5c431 br.com.menufacildelivery.celular/10192} -> PackageSetting{541a716 com.google.android.apps.messaging/10129} BLOCKED
+12-14 15:07:56.429   524   574 I AppsFilter: interaction: PackageSetting{6a5c431 br.com.menufacildelivery.celular/10192} -> PackageSetting{ee10897 com.google.android.as/10126} BLOCKED
+12-14 15:07:56.429   524   574 I AppsFilter: interaction: PackageSetting{6a5c431 br.com.menufacildelivery.celular/10192} -> PackageSetting{238da84 com.google.android.contacts/10155} BLOCKED
+12-14 15:07:56.554   524   541 W ziparchive: Unable to open '/data/app/~~REw1Jn5D4Ao1LZdtr4n_Uw==/br.com.menufacildelivery.celular-cVXyJpmkN9ZRrxOjf6xwZA==/base.dm': No such file or directory
+12-14 15:07:56.566   524   541 I ActivityTaskManager: Displayed br.com.menufacildelivery.celular/.TelaDoPainel for user 0: +2s732ms
+12-14 15:07:56.602   524  1948 W InputManager-JNI: Input channel object 'fb88196 Splash Screen br.com.menufacildelivery.celular (client)' was disposed without first being removed with the input manager!
+12-14 15:07:56.603   524  1950 D CoreBackPreview: Window{fb88196 u0 Splash Screen br.com.menufacildelivery.celular EXITING}: Setting back callback null
+12-14 15:07:56.650   524  2748 I ImeTracker: br.com.menufacildelivery.celular:f1804966: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-14 15:07:56.650   524  2748 I ImeTracker: br.com.menufacildelivery.celular:f1804966: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-14 15:07:56.660  1527  1527 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=br.com.menufacildelivery.celular fieldId=0 fieldName=null extras=null}, false)
+12-14 15:07:58.590   524   574 I AppsFilter: interaction: PackageSetting{6a5c431 br.com.menufacildelivery.celular/10192} -> PackageSetting{e31825c com.google.android.gm/10142} BLOCKED
+12-14 15:08:01.494  5203  5484 D ProfileInstaller: Installing profile for br.com.menufacildelivery.celular
+12-14 15:08:08.956   524  1219 I ActivityManager: Killing 5203:br.com.menufacildelivery.celular/u0a192 (adj 0): depends on provider com.google.android.gms/.fonts.provider.FontsProvider in dying proc com.google.android.gms.persistent (adj -10000)
+12-14 15:08:08.985   524  2582 I ImeTracker: br.com.menufacildelivery.celular:2bdb179: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_REMOVE_CLIENT
+12-14 15:08:08.986   524  2582 I ImeTracker: br.com.menufacildelivery.celular:2bdb179: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-14 15:08:08.987   524  2578 I WindowManager: WIN DEATH: Window{4c39fc8 u0 br.com.menufacildelivery.celular/br.com.menufacildelivery.celular.TelaDoPainel}
+12-14 15:08:08.987   524  2578 W InputManager-JNI: Input channel object '4c39fc8 br.com.menufacildelivery.celular/br.com.menufacildelivery.celular.TelaDoPainel (client)' was disposed without first being removed with the input manager!
+12-14 15:08:08.988   524   764 D ConnectivityService: releasing NetworkRequest [ REQUEST id=137, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: br.com.menufacildelivery.celular UnderlyingNetworks: Null] ] (release request)
+12-14 15:08:09.004   524  1219 W ActivityManager: Exception when unbinding service br.com.menufacildelivery.celular/org.chromium.content.app.SandboxedProcessService0:0
+12-14 15:08:09.015   524  1219 W ActivityTaskManager: Force removing ActivityRecord{55b2e35 u0 br.com.menufacildelivery.celular/.TelaDoPainel t9}: app died, no saved state
+12-14 15:08:09.015   836   872 V WindowManagerShell: Transition requested: android.os.BinderProxy@c14dad7 TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=9 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=br.com.menufacildelivery.celular/.TelaDoPainel } baseActivity=ComponentInfo{br.com.menufacildelivery.celular/br.com.menufacildelivery.celular.TelaDoPainel} topActivity=ComponentInfo{br.com.menufacildelivery.celular/br.com.menufacildelivery.celular.TelaDoPainel} origActivity=null realActivity=ComponentInfo{br.com.menufacildelivery.celular/br.com.menufacildelivery.celular.TelaDoPainel} numActivities=1 lastActiveTime=82330 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@8d8dfc4} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{e1d2ead br.com.menufacildelivery.celular.TelaDoPainel} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-14 15:08:09.087   524   541 V WindowManager: Sent Transition #9 createdAt=12-14 15:08:09.015 via request=TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=9 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=br.com.menufacildelivery.celular/.TelaDoPainel } baseActivity=ComponentInfo{br.com.menufacildelivery.celular/br.com.menufacildelivery.celular.TelaDoPainel} topActivity=ComponentInfo{br.com.menufacildelivery.celular/br.com.menufacildelivery.celular.TelaDoPainel} origActivity=null realActivity=ComponentInfo{br.com.menufacildelivery.celular/br.com.menufacildelivery.celular.TelaDoPainel} numActivities=1 lastActiveTime=82330 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{94e49c Task{1e502ca #9 type=standard A=10192:br.com.menufacildelivery.celular}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{9b50ea5 br.com.menufacildelivery.celular.TelaDoPainel} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-14 15:08:10.871   524   574 I AppsFilter: interaction: PackageSetting{6a5c431 br.com.menufacildelivery.celular/10192} -> PackageSetting{3be5cb7 com.google.android.contacts/10155} BLOCKED
+
+pronto
+total 404
+drwxr-xr-x 2 runner runner   4096 Dec 14 15:07 .
+drwxr-xr-x 6 runner runner   4096 Dec 14 15:05 ..
+-rw-r--r-- 1 runner runner  12408 Dec 14 15:07 1-abrindo.png
+-rw-r--r-- 1 runner runner   8303 Dec 14 15:05 1-carregando.png
+-rw-r--r-- 1 runner runner  12408 Dec 14 15:07 2-carregando.png
+-rw-r--r-- 1 runner runner  33780 Dec 14 15:05 2-entrar.png
+-rw-r--r-- 1 runner runner  10195 Dec 14 15:07 3-entrar.png
+-rw-r--r-- 1 runner runner  33780 Dec 14 15:05 3-impressora.png
+-rw-r--r-- 1 runner runner  10195 Dec 14 15:07 4-impressora.png
+-rw-r--r-- 1 runner runner  33780 Dec 14 15:05 4-sem-bluetooth.png
+-rw-r--r-- 1 runner runner 205805 Dec 14 15:08 5-reabrindo.png
+-rw-r--r-- 1 runner runner  14037 Dec 14 15:08 registro.txt
