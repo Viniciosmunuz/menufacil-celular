@@ -3,7 +3,7 @@
 <!-- A cupula do MenuFacil, o mesmo desenho do site.
      Nao foi redesenhada: o caminho saiu de src/components/brand/logo.tsx,
      no MenuFacil, e o viewBox e o mesmo (956 x 616). Mexer no logo e
-     mexer la, e trazer de novo -- dois desenhos parecidos envelhecem
+     mexer la, e trazer de novo: dois desenhos parecidos envelhecem
      separados e e assim que uma marca fica torta.
 
      Na tela vai so a cupula, sem o cartao: o cartao e do icone do

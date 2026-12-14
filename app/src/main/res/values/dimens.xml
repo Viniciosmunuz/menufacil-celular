@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 
-<!-- Os cantos do painel: --radius-card 1rem e --radius-control 0.75rem. -->
+<!-- Os cantos do painel, de globals.css: radius-card 1rem nos cartoes
+     e radius-control 0.75rem nos botoes. -->
 <resources>
     <dimen name="canto_cartao">16dp</dimen>
     <dimen name="canto_botao">12dp</dimen>

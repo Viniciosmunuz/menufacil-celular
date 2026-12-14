@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 
 <!-- A mesma cara do painel: fundo branco, laranja como cor de acao, e os
-     cantos de globals.css (--radius-control 0.75rem nos botoes).
+     cantos de globals.css (radius-control, 0.75rem nos botoes).
 
      NoActionBar de proposito: nada de barra de titulo do Android em cima
-     do painel. A barra do sistema, com a hora e a bateria, fica -- ela e
+     do painel. A barra do sistema, com a hora e a bateria, fica: ela e
      do celular, nao nossa. -->
 <resources>
     <style name="Tema.MenuFacil" parent="Theme.MaterialComponents.Light.NoActionBar">
