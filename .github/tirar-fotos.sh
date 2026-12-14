@@ -94,8 +94,11 @@ if [ -n "$AAPT" ]; then
 fi
 
 anotar ""
-anotar "7. quem esta ligado ao provedor de fontes do Google"
-adb shell dumpsys activity providers 2>/dev/null | grep -A 30 "ContentProviderRecord.*FontsProvider" | head -32 | tee -a "$REGISTRO"
+anotar ""
+anotar "7. quem do NOSSO processo esta ligado em provedor de fora"
+adb shell dumpsys activity providers 2>/dev/null | grep -iE "$PACOTE" | grep -iE "Connection|client|->" | head -12 | tee -a "$REGISTRO"
+anotar "   (e a lista de clientes do provedor de fontes:)"
+adb shell dumpsys activity providers 2>/dev/null | sed -n '/FontsProvider/,/^  \*/p' | head -25 | tee -a "$REGISTRO"
 
 anotar ""
 anotar "8. o emulador andou matando quem?"

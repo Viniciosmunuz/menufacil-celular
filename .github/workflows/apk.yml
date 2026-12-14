@@ -110,5 +110,10 @@ jobs:
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
           git add -f prints/
-          git diff --cached --quiet || git commit -m "Fotos das telas, tiradas no emulador"
+          git diff --cached --quiet && exit 0
+          git commit -m "Fotos das telas, tiradas no emulador"
+          # o ramo pode ter andado enquanto o emulador rodava (dez minutos
+          # da tempo de sobra): sem isto o envio e recusado e o trabalho
+          # falha depois de ja ter tirado as fotos
+          git pull --rebase origin "$GITHUB_REF_NAME"
           git push origin HEAD:"$GITHUB_REF_NAME"
