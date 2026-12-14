@@ -5,6 +5,8 @@ import android.content.Context
 import android.content.Intent
 import android.os.Build
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.view.View
 import android.webkit.CookieManager
 import android.webkit.JavascriptInterface
@@ -44,6 +46,17 @@ class TelaDoPainel : AppCompatActivity() {
 
     /** uma volta de cada vez: a página chama onPageFinished mais de uma vez */
     private var pedindoToken = false
+
+    /**
+     * O prazo do carregamento.
+     *
+     * Rede ruim nao da erro: ela simplesmente nao responde, e onReceivedError
+     * nunca chega. Sem prazo o dono fica olhando o logo para sempre, sem
+     * aviso e sem saida -- visto num emulador de rede lenta, onde a tela
+     * passou de 28 segundos parada no logo.
+     */
+    private val relogio = Handler(Looper.getMainLooper())
+    private val prazo = Runnable { if (!jaRevelou) semResposta() }
 
     @SuppressLint("SetJavaScriptEnabled", "AddJavascriptInterface")
     override fun onCreate(estadoSalvo: Bundle?) {
@@ -101,7 +114,18 @@ class TelaDoPainel : AppCompatActivity() {
             }
         })
 
-        if (estadoSalvo == null) tela.painel.loadUrl("${Servidor.ENDERECO}/painel")
+        if (estadoSalvo == null) abrirPainel()
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        relogio.removeCallbacks(prazo)
+    }
+
+    private fun abrirPainel() {
+        relogio.removeCallbacks(prazo)
+        relogio.postDelayed(prazo, ESPERA_MS)
+        tela.painel.loadUrl("${Servidor.ENDERECO}/painel")
     }
 
     override fun onStop() {
@@ -134,15 +158,21 @@ class TelaDoPainel : AppCompatActivity() {
     private fun revelar() {
         if (jaRevelou) return
         jaRevelou = true
+        relogio.removeCallbacks(prazo)
         tela.carregando.visibility = View.GONE
     }
 
-    private fun semInternet() {
+    private fun semInternet() = parar("Não consegui falar com o MenuFácil. Veja a internet do celular.")
+
+    private fun semResposta() = parar("O MenuFácil está demorando a responder. A internet do celular está boa?")
+
+    private fun parar(recado: String) {
+        relogio.removeCallbacks(prazo)
         jaRevelou = false
         tela.carregando.visibility = View.VISIBLE
         tela.girando.visibility = View.GONE
         tela.recado.visibility = View.VISIBLE
-        tela.recado.text = "Não consegui falar com o MenuFácil. Veja a internet do celular."
+        tela.recado.text = recado
         tela.botaoTentar.visibility = View.VISIBLE
     }
 
@@ -150,7 +180,7 @@ class TelaDoPainel : AppCompatActivity() {
         tela.girando.visibility = View.VISIBLE
         tela.recado.visibility = View.GONE
         tela.botaoTentar.visibility = View.GONE
-        tela.painel.loadUrl("${Servidor.ENDERECO}/painel")
+        abrirPainel()
     }
 
     // --------------------------------------------------------- a conta
@@ -248,6 +278,9 @@ class TelaDoPainel : AppCompatActivity() {
     }
 
     companion object {
+        /** quinze segundos: cabe uma rede ruim de celular, e nao cabe um logo eterno */
+        private const val ESPERA_MS = 15_000L
+
         fun abrir(de: Context) {
             de.startActivity(Intent(de, TelaDoPainel::class.java))
         }

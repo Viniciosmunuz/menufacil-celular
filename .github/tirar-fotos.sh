@@ -17,9 +17,13 @@ REGISTRO=prints/registro.txt
 
 anotar() { echo "$@" | tee -a "$REGISTRO"; }
 
+naFrente() {
+  adb shell dumpsys activity activities | grep -m1 'topResumedActivity' | sed 's/.*u0 //;s/ .*//'
+}
+
 foto() {
   adb exec-out screencap -p > "prints/$1.png"
-  anotar "  foto: prints/$1.png ($(stat -c%s "prints/$1.png") bytes) tela=$(adb shell dumpsys activity activities | grep -m1 'topResumedActivity' | sed 's/.*u0 //;s/ .*//')"
+  anotar "  foto: prints/$1.png ($(stat -c%s "prints/$1.png") bytes) tela=$(naFrente)"
 }
 
 quebrou() {
@@ -31,6 +35,11 @@ quebrou() {
   fi
 }
 
+# o emulador apaga a tela sozinho, e a foto sai da area de trabalho em vez
+# do aplicativo: foi o que aconteceu nas duas primeiras rodadas
+adb shell svc power stayon true
+adb shell input keyevent KEYCODE_WAKEUP
+
 anotar "instalando do zero, como num celular novo"
 adb uninstall "$PACOTE" >/dev/null 2>&1
 adb install -r menu-facil-celular.apk 2>&1 | tee -a "$REGISTRO"
@@ -38,7 +47,7 @@ adb shell pm grant "$PACOTE" android.permission.POST_NOTIFICATIONS 2>&1 | tee -a
 adb logcat -c
 
 anotar ""
-anotar "1. abertura (splash do sistema + nossa tela de carregamento)"
+anotar "1. abertura: o splash do sistema e a nossa tela de carregamento"
 adb shell am start -n "$PACOTE/.TelaDoPainel" 2>&1 | tee -a "$REGISTRO"
 sleep 1
 foto 1-abrindo
@@ -53,9 +62,10 @@ quebrou
 
 anotar ""
 anotar "4. a tela da impressora"
-# nao e exportada, entao o am start pode ser recusado; a saida diz qual foi
-adb shell am start -n "$PACOTE/.TelaDaImpressora" 2>&1 | tee -a "$REGISTRO"
-sleep 4
+# nao e exportada: o adb e barrado de proposito, e o SecurityException
+# abaixo e o esperado, nao defeito do aplicativo
+adb shell am start -n "$PACOTE/.TelaDaImpressora" 2>&1 | tail -3 | tee -a "$REGISTRO"
+sleep 3
 foto 4-impressora
 
 anotar ""
@@ -64,13 +74,18 @@ adb shell am force-stop "$PACOTE"
 sleep 2
 adb logcat -c
 adb shell am start -n "$PACOTE/.TelaDoPainel" 2>&1 | tee -a "$REGISTRO"
-sleep 25
+# quem esta na frente, de dois em dois segundos: se o aplicativo aparecer
+# e sumir, da para ver a hora exata em vez de adivinhar
+for i in 1 2 3 4 5 6 7 8 9 10 11 12 13 14; do
+  sleep 2
+  anotar "  $((i * 2))s: $(naFrente)"
+done
 foto 5-reabrindo
 quebrou
 
 anotar ""
 anotar "o que o aplicativo disse ao longo do caminho:"
-adb logcat -d 2>/dev/null | grep -iE "menufacil|AndroidRuntime" | tail -40 | tee -a "$REGISTRO"
+adb logcat -d 2>/dev/null | grep -iE "menufacildelivery|AndroidRuntime|chromium" | grep -viE "AppsFilter|NetworkFactory|ConnectivityService" | tail -30 | tee -a "$REGISTRO"
 
 anotar ""
 anotar "pronto"
