@@ -71,7 +71,7 @@ jobs:
   # So a mando: emulador custa uns dez minutos e nao precisa rodar a cada
   # push.
   fotos:
-    if: github.event_name == 'workflow_dispatch'
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[fotos]')
     needs: montar
     runs-on: ubuntu-latest
     permissions:
@@ -102,7 +102,6 @@ jobs:
           api-level: 34
           target: google_apis
           arch: x86_64
-          profile: pixel_6
           disable-animations: true
           script: bash .github/tirar-fotos.sh
 

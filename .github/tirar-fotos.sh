@@ -34,7 +34,7 @@ sleep 25
 foto 2-entrar
 
 echo "3. a tela da impressora"
-adb shell am start -n "$PACOTE/.TelaDaImpressora" >/dev/null
+adb shell am start -n "$PACOTE/.TelaDaImpressora" >/dev/null 2>&1 || echo "  (nao abriu: atividade nao exportada)"
 sleep 4
 foto 3-impressora
 
