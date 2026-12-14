@@ -8,8 +8,10 @@ import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.view.View
+import android.view.ViewGroup
 import android.webkit.CookieManager
 import android.webkit.JavascriptInterface
+import android.webkit.RenderProcessGoneDetail
 import android.webkit.WebResourceError
 import android.webkit.WebResourceRequest
 import android.webkit.WebView
@@ -101,6 +103,25 @@ class TelaDoPainel : AppCompatActivity() {
                 cuidarDaConta(url.orEmpty())
             }
 
+
+            /**
+             * O desenhista da pagina morreu.
+             *
+             * A WebView desenha numa fatia separada do aplicativo, e num
+             * celular barato de balcao essa fatia e a primeira que o
+             * Android sacrifica quando falta memoria. Sem este metodo o
+             * padrao do sistema e levar o aplicativo inteiro junto -- e
+             * com ele a impressao, sem erro nenhum no log.
+             *
+             * Devolvendo true, quem morre e so a pagina, e a tela se
+             * refaz do zero com uma WebView nova.
+             */
+            override fun onRenderProcessGone(visao: WebView?, detalhe: RenderProcessGoneDetail?): Boolean {
+                (tela.painel.parent as? ViewGroup)?.removeView(tela.painel)
+                tela.painel.destroy()
+                recreate()
+                return true
+            }
             override fun onReceivedError(visao: WebView?, pedido: WebResourceRequest?, erro: WebResourceError?) {
                 // só a página principal conta; uma imagem que não veio não
                 // é motivo para cobrir o painel com tela de erro
