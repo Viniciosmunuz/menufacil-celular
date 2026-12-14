@@ -4,17 +4,17 @@ Success
 
 1. abertura: o splash do sistema e a nossa tela de carregamento
 Starting: Intent { cmp=br.com.menufacildelivery.celular/.TelaDoPainel }
-  foto: prints/1-abrindo.png (12563 bytes) tela=br.com.menufacildelivery.celular/.TelaDoPainel
-  foto: prints/2-carregando.png (12563 bytes) tela=br.com.menufacildelivery.celular/.TelaDoPainel
+  foto: prints/1-abrindo.png (12294 bytes) tela=br.com.menufacildelivery.celular/.TelaDoPainel
+  foto: prints/2-carregando.png (12264 bytes) tela=br.com.menufacildelivery.celular/.TelaDoPainel
 
 3. entrar: a pagina do site dentro do aplicativo
-  foto: prints/3-entrar.png (33802 bytes) tela=br.com.menufacildelivery.celular/.TelaDoPainel
+  foto: prints/3-entrar.png (33556 bytes) tela=br.com.menufacildelivery.celular/.TelaDoPainel
 
 4. a tela da impressora
 	at com.android.server.am.ActivityManagerService.onTransact(ActivityManagerService.java:2720)
 	at android.os.Binder.execTransactInternal(Binder.java:1344)
 	at android.os.Binder.execTransact(Binder.java:1275)
-  foto: prints/4-impressora.png (33802 bytes) tela=br.com.menufacildelivery.celular/.TelaDoPainel
+  foto: prints/4-impressora.png (33556 bytes) tela=br.com.menufacildelivery.celular/.TelaDoPainel
 
 5. fechar e abrir de novo, ainda sem login
 Starting: Intent { cmp=br.com.menufacildelivery.celular/.TelaDoPainel }
@@ -25,58 +25,78 @@ Starting: Intent { cmp=br.com.menufacildelivery.celular/.TelaDoPainel }
   10s: br.com.menufacildelivery.celular/.TelaDoPainel
   12s: br.com.menufacildelivery.celular/.TelaDoPainel
   14s: br.com.menufacildelivery.celular/.TelaDoPainel
-  16s: com.google.android.apps.nexuslauncher/.NexusLauncherActivity
-  18s: com.google.android.apps.nexuslauncher/.NexusLauncherActivity
-  20s: com.google.android.apps.nexuslauncher/.NexusLauncherActivity
-  22s: com.google.android.apps.nexuslauncher/.NexusLauncherActivity
-  24s: com.google.android.apps.nexuslauncher/.NexusLauncherActivity
+  16s: br.com.menufacildelivery.celular/.TelaDoPainel
+  18s: br.com.menufacildelivery.celular/.TelaDoPainel
+  20s: br.com.menufacildelivery.celular/.TelaDoPainel
+  22s: br.com.menufacildelivery.celular/.TelaDoPainel
+  24s: br.com.menufacildelivery.celular/.TelaDoPainel
   26s: com.google.android.apps.nexuslauncher/.NexusLauncherActivity
   28s: com.google.android.apps.nexuslauncher/.NexusLauncherActivity
-  foto: prints/5-reabrindo.png (205691 bytes) tela=com.google.android.apps.nexuslauncher/.NexusLauncherActivity
+  foto: prints/5-reabrindo.png (205693 bytes) tela=com.google.android.apps.nexuslauncher/.NexusLauncherActivity
 
+
+6. o emoji2 saiu mesmo do APK?
+  SIM: nao ha EmojiCompatInitializer no manifesto do APK
+  providers declarados:
+            A: http://schemas.android.com/apk/res/android:name(0x01010003)="androidx.startup.InitializationProvider" (Raw: "androidx.startup.InitializationProvider")
+
+7. quem esta segurando o provedor de fontes do Google
+    authority=com.google.android.googlequicksearchbox.lifecycle-process
+  * ContentProviderRecord{ddda4a9 u0 com.google.android.gms/.fonts.provider.FontsProvider}
+    package=com.google.android.gms process=com.google.android.gms.persistent
+    authority=com.google.android.gms.fonts
+    Connections:
+    package=com.google.android.dialer process=com.google.android.dialer
+    authority=com.android.dialer.callscreen.impl.speechrecognition.provider
+    package=com.google.android.googlequicksearchbox process=com.google.android.googlequicksearchbox:search
+    authority=com.google.android.googlequicksearchbox.AudioProvider
+    package=com.android.systemui process=com.android.systemui
+  com.google.android.settings.intelligence.provider.adsclientid: 33c7736/com.google.android.settings.intelligence/.modules.gmscoreproxy.impl.AdsIdClientProxyContentProvider
+  com.google.android.gms.fonts: ddda4a9/com.google.android.gms/.fonts.provider.FontsProvider
+  com.google.android.packageinstaller.wear.provider: c395b04/com.google.android.packageinstaller/com.android.packageinstaller.wear.WearPackageIconProvider
 o que o aplicativo disse ao longo do caminho:
-12-14 15:29:24.240  4960  4960 W ziparchive: Unable to open '/data/app/~~FU3f8q1-ZZqj314bLF8zwg==/br.com.menufacildelivery.celular-_SCPYryLQbkhsXJNtxOJIg==/base.dm': No such file or directory
-12-14 15:29:24.240  4960  4960 W ziparchive: Unable to open '/data/app/~~FU3f8q1-ZZqj314bLF8zwg==/br.com.menufacildelivery.celular-_SCPYryLQbkhsXJNtxOJIg==/base.dm': No such file or directory
-12-14 15:29:24.247   521   540 V WindowManager: Sent Transition #8 createdAt=12-14 15:29:24.097 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=9 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=br.com.menufacildelivery.celular/.TelaDoPainel } baseActivity=ComponentInfo{br.com.menufacildelivery.celular/br.com.menufacildelivery.celular.TelaDoPainel} topActivity=ComponentInfo{br.com.menufacildelivery.celular/br.com.menufacildelivery.celular.TelaDoPainel} origActivity=null realActivity=ComponentInfo{br.com.menufacildelivery.celular/br.com.menufacildelivery.celular.TelaDoPainel} numActivities=1 lastActiveTime=84426 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{95938f7 Task{15877de #9 type=standard A=10192:br.com.menufacildelivery.celular}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{62b364 br.com.menufacildelivery.celular.TelaDoPainel} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
-12-14 15:29:24.247   521   540 V WindowManager:     info={id=8 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{95938f7 Task{15877de #9 type=standard A=10192:br.com.menufacildelivery.celular}}} m=OPEN f=NONE leash=Surface(name=Task=9)/@0x32ea591 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{WCT{RemoteToken{9677570 Task{7355633 #1 type=home}}} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x6a28087 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
-12-14 15:29:24.379  4960  4960 D nativeloader: Configuring clns-6 for other apk /data/app/~~FU3f8q1-ZZqj314bLF8zwg==/br.com.menufacildelivery.celular-_SCPYryLQbkhsXJNtxOJIg==/base.apk. target_sdk_version=35, uses_libraries=, library_path=/data/app/~~FU3f8q1-ZZqj314bLF8zwg==/br.com.menufacildelivery.celular-_SCPYryLQbkhsXJNtxOJIg==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/br.com.menufacildelivery.celular
-12-14 15:29:24.390  4960  4960 V GraphicsEnvironment: ANGLE GameManagerService for br.com.menufacildelivery.celular: false
-12-14 15:29:24.390  4960  4960 V GraphicsEnvironment: br.com.menufacildelivery.celular is not listed in per-application setting
-12-14 15:29:24.771  4960  4993 I cr_VariationsUtils: Failed reading seed file "/data/user/0/br.com.menufacildelivery.celular/app_webview/variations_seed_new"
-12-14 15:29:24.773  4960  4993 I cr_VariationsUtils: Failed reading seed file "/data/user/0/br.com.menufacildelivery.celular/app_webview/variations_seed"
-12-14 15:29:24.868  1049  1049 D CarrierSvcBindHelper: onHandleForceStop: [br.com.menufacildelivery.celular]
-12-14 15:29:24.945   521   552 I ActivityManager: Start proc 5017:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i1 for  {br.com.menufacildelivery.celular/org.chromium.content.app.SandboxedProcessService0:0}
-12-14 15:29:25.088  5017  5017 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
-12-14 15:29:25.295   521   820 D CoreBackPreview: Window{594e5b4 u0 br.com.menufacildelivery.celular/br.com.menufacildelivery.celular.TelaDoPainel}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@5ef4018, mPriority=0, mIsAnimationCallback=false}
-12-14 15:29:25.996   521  2180 W InputManager-JNI: Input channel object 'ed50de3 Splash Screen br.com.menufacildelivery.celular (client)' was disposed without first being removed with the input manager!
-12-14 15:29:26.021   521   540 W ziparchive: Unable to open '/data/app/~~FU3f8q1-ZZqj314bLF8zwg==/br.com.menufacildelivery.celular-_SCPYryLQbkhsXJNtxOJIg==/base.dm': No such file or directory
-12-14 15:29:26.036   521   540 I ActivityTaskManager: Displayed br.com.menufacildelivery.celular/.TelaDoPainel for user 0: +1s850ms
-12-14 15:29:26.122   521  2538 I ImeTracker: br.com.menufacildelivery.celular:297c66b0: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
-12-14 15:29:26.123   521  2538 I ImeTracker: br.com.menufacildelivery.celular:297c66b0: onCancelled at PHASE_SERVER_SHOULD_HIDE
-12-14 15:29:26.158  1530  1530 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=br.com.menufacildelivery.celular fieldId=0 fieldName=null extras=null}, false)
-12-14 15:29:31.116  4960  5239 D ProfileInstaller: Installing profile for br.com.menufacildelivery.celular
-12-14 15:29:40.120   521   595 I ActivityManager: Killing 4960:br.com.menufacildelivery.celular/u0a192 (adj 0): depends on provider com.google.android.gms/.fonts.provider.FontsProvider in dying proc com.google.android.gms.persistent (adj -10000)
-12-14 15:29:40.138   521   535 I ImeTracker: br.com.menufacildelivery.celular:1b6c8577: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_REMOVE_CLIENT
-12-14 15:29:40.138   521   874 I WindowManager: WIN DEATH: Window{594e5b4 u0 br.com.menufacildelivery.celular/br.com.menufacildelivery.celular.TelaDoPainel}
-12-14 15:29:40.139   521   874 W InputManager-JNI: Input channel object '594e5b4 br.com.menufacildelivery.celular/br.com.menufacildelivery.celular.TelaDoPainel (client)' was disposed without first being removed with the input manager!
-12-14 15:29:40.142   521   535 I ImeTracker: br.com.menufacildelivery.celular:1b6c8577: onCancelled at PHASE_SERVER_SHOULD_HIDE
-12-14 15:29:40.152   521  1856 W ActivityManager: Exception when unbinding service br.com.menufacildelivery.celular/org.chromium.content.app.SandboxedProcessService0:0
-12-14 15:29:40.153   521  1856 I ActivityManager: Killing 5017:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i1 (adj 900): isolated not needed
-12-14 15:29:40.154   521  1856 W ActivityTaskManager: Force removing ActivityRecord{dd5bb19 u0 br.com.menufacildelivery.celular/.TelaDoPainel t9}: app died, no saved state
-12-14 15:29:40.175   831   862 V WindowManagerShell: Transition requested: android.os.BinderProxy@4e6990 TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=9 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=br.com.menufacildelivery.celular/.TelaDoPainel } baseActivity=ComponentInfo{br.com.menufacildelivery.celular/br.com.menufacildelivery.celular.TelaDoPainel} topActivity=ComponentInfo{br.com.menufacildelivery.celular/br.com.menufacildelivery.celular.TelaDoPainel} origActivity=null realActivity=ComponentInfo{br.com.menufacildelivery.celular/br.com.menufacildelivery.celular.TelaDoPainel} numActivities=1 lastActiveTime=84531 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@aed0289} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{ca6028e br.com.menufacildelivery.celular.TelaDoPainel} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
-12-14 15:29:40.269   521   540 V WindowManager: Sent Transition #9 createdAt=12-14 15:29:40.154 via request=TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=9 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=br.com.menufacildelivery.celular/.TelaDoPainel } baseActivity=ComponentInfo{br.com.menufacildelivery.celular/br.com.menufacildelivery.celular.TelaDoPainel} topActivity=ComponentInfo{br.com.menufacildelivery.celular/br.com.menufacildelivery.celular.TelaDoPainel} origActivity=null realActivity=ComponentInfo{br.com.menufacildelivery.celular/br.com.menufacildelivery.celular.TelaDoPainel} numActivities=1 lastActiveTime=84531 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{95938f7 Task{15877de #9 type=standard A=10192:br.com.menufacildelivery.celular}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{62b364 br.com.menufacildelivery.celular.TelaDoPainel} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-14 15:35:02.155   519   536 V WindowManager: Sent Transition #8 createdAt=12-14 15:35:02.045 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=9 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=br.com.menufacildelivery.celular/.TelaDoPainel } baseActivity=ComponentInfo{br.com.menufacildelivery.celular/br.com.menufacildelivery.celular.TelaDoPainel} topActivity=ComponentInfo{br.com.menufacildelivery.celular/br.com.menufacildelivery.celular.TelaDoPainel} origActivity=null realActivity=ComponentInfo{br.com.menufacildelivery.celular/br.com.menufacildelivery.celular.TelaDoPainel} numActivities=1 lastActiveTime=81985 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{3aa4f5a Task{a9e0187 #9 type=standard A=10192:br.com.menufacildelivery.celular}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{d4d658b br.com.menufacildelivery.celular.TelaDoPainel} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-14 15:35:02.155   519   536 V WindowManager:     info={id=8 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{3aa4f5a Task{a9e0187 #9 type=standard A=10192:br.com.menufacildelivery.celular}}} m=OPEN f=NONE leash=Surface(name=Task=9)/@0x79c9d50 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{WCT{RemoteToken{bf7093 Task{4137d5d #1 type=home}}} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0xba6608f sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
+12-14 15:35:02.253  4915  4915 W ziparchive: Unable to open '/data/app/~~zQH5J8W6N0j2mFZC3eot6Q==/br.com.menufacildelivery.celular-i3k5Ijd8hjCiF8mXkYNKxQ==/base.dm': No such file or directory
+12-14 15:35:02.253  4915  4915 W ziparchive: Unable to open '/data/app/~~zQH5J8W6N0j2mFZC3eot6Q==/br.com.menufacildelivery.celular-i3k5Ijd8hjCiF8mXkYNKxQ==/base.dm': No such file or directory
+12-14 15:35:02.385  4915  4915 D nativeloader: Configuring clns-6 for other apk /data/app/~~zQH5J8W6N0j2mFZC3eot6Q==/br.com.menufacildelivery.celular-i3k5Ijd8hjCiF8mXkYNKxQ==/base.apk. target_sdk_version=35, uses_libraries=, library_path=/data/app/~~zQH5J8W6N0j2mFZC3eot6Q==/br.com.menufacildelivery.celular-i3k5Ijd8hjCiF8mXkYNKxQ==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/br.com.menufacildelivery.celular
+12-14 15:35:02.394  4915  4915 V GraphicsEnvironment: ANGLE GameManagerService for br.com.menufacildelivery.celular: false
+12-14 15:35:02.394  4915  4915 V GraphicsEnvironment: br.com.menufacildelivery.celular is not listed in per-application setting
+12-14 15:35:02.406  4359  4913 I cr_CronetUrlRequestContext: destroyNativeStreamLocked org.chromium.net.impl.CronetBidirectionalStream@afb5b37
+12-14 15:35:02.614   519   550 I ActivityManager: Start proc 4954:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i1 for  {br.com.menufacildelivery.celular/org.chromium.content.app.SandboxedProcessService0:0}
+12-14 15:35:02.631  4954  4954 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-14 15:35:02.991   519  1418 D CoreBackPreview: Window{9d85af5 u0 br.com.menufacildelivery.celular/br.com.menufacildelivery.celular.TelaDoPainel}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@4bd7d30, mPriority=0, mIsAnimationCallback=false}
+12-14 15:35:03.523   519   536 W ziparchive: Unable to open '/data/app/~~zQH5J8W6N0j2mFZC3eot6Q==/br.com.menufacildelivery.celular-i3k5Ijd8hjCiF8mXkYNKxQ==/base.dm': No such file or directory
+12-14 15:35:03.538   519   536 I ActivityTaskManager: Displayed br.com.menufacildelivery.celular/.TelaDoPainel for user 0: +1s475ms
+12-14 15:35:03.561   519  1833 D CoreBackPreview: Window{8a5ec20 u0 Splash Screen br.com.menufacildelivery.celular EXITING}: Setting back callback null
+12-14 15:35:03.561   519  1718 W InputManager-JNI: Input channel object '8a5ec20 Splash Screen br.com.menufacildelivery.celular (client)' was disposed without first being removed with the input manager!
+12-14 15:35:03.600   519  1876 I ImeTracker: br.com.menufacildelivery.celular:d81fc7e4: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-14 15:35:03.600   519  1876 I ImeTracker: br.com.menufacildelivery.celular:d81fc7e4: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-14 15:35:03.604  1540  1540 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=br.com.menufacildelivery.celular fieldId=0 fieldName=null extras=null}, false)
+12-14 15:35:05.325  1051  1051 D CarrierSvcBindHelper: onHandleForceStop: [br.com.menufacildelivery.celular]
+12-14 15:35:08.179  4915  5168 D ProfileInstaller: Installing profile for br.com.menufacildelivery.celular
+12-14 15:35:25.938   519   549 W ProcessStats: Tracking association SourceState{c834ae7 br.com.menufacildelivery.celular/10192 BTop #8580} whose proc state 2 is better than process ProcessState{a34d56c com.google.android.gms.persistent/10131 pkg=com.google.android.gms} proc state 4 (18817 skipped)
+12-14 15:35:27.243   519  1652 I ActivityManager: Killing 4915:br.com.menufacildelivery.celular/u0a192 (adj 0): depends on provider com.google.android.gms/.fonts.provider.FontsProvider in dying proc com.google.android.gms.persistent (adj -10000)
+12-14 15:35:27.264   519  2492 I ImeTracker: br.com.menufacildelivery.celular:2cc4d3eb: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_REMOVE_CLIENT
+12-14 15:35:27.264   519  2492 I ImeTracker: br.com.menufacildelivery.celular:2cc4d3eb: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-14 15:35:27.264   519  2492 I WindowManager: WIN DEATH: Window{9d85af5 u0 br.com.menufacildelivery.celular/br.com.menufacildelivery.celular.TelaDoPainel}
+12-14 15:35:27.264   519  1652 I ActivityManager: Killing 4954:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i1 (adj 0): isolated not needed
+12-14 15:35:27.264   519  2492 W InputManager-JNI: Input channel object '9d85af5 br.com.menufacildelivery.celular/br.com.menufacildelivery.celular.TelaDoPainel (client)' was disposed without first being removed with the input manager!
+12-14 15:35:27.268   519  1652 W ActivityTaskManager: Force removing ActivityRecord{bf877a1 u0 br.com.menufacildelivery.celular/.TelaDoPainel t9}: app died, no saved state
+12-14 15:35:27.269   834   868 V WindowManagerShell: Transition requested: android.os.BinderProxy@12dce15 TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=9 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=br.com.menufacildelivery.celular/.TelaDoPainel } baseActivity=ComponentInfo{br.com.menufacildelivery.celular/br.com.menufacildelivery.celular.TelaDoPainel} topActivity=ComponentInfo{br.com.menufacildelivery.celular/br.com.menufacildelivery.celular.TelaDoPainel} origActivity=null realActivity=ComponentInfo{br.com.menufacildelivery.celular/br.com.menufacildelivery.celular.TelaDoPainel} numActivities=1 lastActiveTime=82156 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@e89552a} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{e83f1b br.com.menufacildelivery.celular.TelaDoPainel} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-14 15:35:27.374   519   536 V WindowManager: Sent Transition #9 createdAt=12-14 15:35:27.268 via request=TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=9 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=br.com.menufacildelivery.celular/.TelaDoPainel } baseActivity=ComponentInfo{br.com.menufacildelivery.celular/br.com.menufacildelivery.celular.TelaDoPainel} topActivity=ComponentInfo{br.com.menufacildelivery.celular/br.com.menufacildelivery.celular.TelaDoPainel} origActivity=null realActivity=ComponentInfo{br.com.menufacildelivery.celular/br.com.menufacildelivery.celular.TelaDoPainel} numActivities=1 lastActiveTime=82156 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{3aa4f5a Task{a9e0187 #9 type=standard A=10192:br.com.menufacildelivery.celular}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{d4d658b br.com.menufacildelivery.celular.TelaDoPainel} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
 
 pronto
-total 452
-drwxr-xr-x 2 runner runner   4096 Dec 14 15:27 .
-drwxr-xr-x 6 runner runner   4096 Dec 14 15:27 ..
--rw-r--r-- 1 runner runner  12563 Dec 14 15:28 1-abrindo.png
--rw-r--r-- 1 runner runner   8303 Dec 14 15:27 1-carregando.png
--rw-r--r-- 1 runner runner  12563 Dec 14 15:28 2-carregando.png
--rw-r--r-- 1 runner runner  33780 Dec 14 15:27 2-entrar.png
--rw-r--r-- 1 runner runner  33802 Dec 14 15:29 3-entrar.png
--rw-r--r-- 1 runner runner  33780 Dec 14 15:27 3-impressora.png
--rw-r--r-- 1 runner runner  33802 Dec 14 15:29 4-impressora.png
--rw-r--r-- 1 runner runner  33780 Dec 14 15:27 4-sem-bluetooth.png
--rw-r--r-- 1 runner runner 205691 Dec 14 15:29 5-reabrindo.png
--rw-r--r-- 1 runner runner  12475 Dec 14 15:29 registro.txt
+total 448
+drwxr-xr-x 2 runner runner   4096 Dec 14 15:32 .
+drwxr-xr-x 6 runner runner   4096 Dec 14 15:32 ..
+-rw-r--r-- 1 runner runner  12294 Dec 14 15:34 1-abrindo.png
+-rw-r--r-- 1 runner runner   8303 Dec 14 15:32 1-carregando.png
+-rw-r--r-- 1 runner runner  12264 Dec 14 15:34 2-carregando.png
+-rw-r--r-- 1 runner runner  33780 Dec 14 15:32 2-entrar.png
+-rw-r--r-- 1 runner runner  33556 Dec 14 15:34 3-entrar.png
+-rw-r--r-- 1 runner runner  33780 Dec 14 15:32 3-impressora.png
+-rw-r--r-- 1 runner runner  33556 Dec 14 15:35 4-impressora.png
+-rw-r--r-- 1 runner runner  33780 Dec 14 15:32 4-sem-bluetooth.png
+-rw-r--r-- 1 runner runner 205693 Dec 14 15:35 5-reabrindo.png
+-rw-r--r-- 1 runner runner  13958 Dec 14 15:35 registro.txt
