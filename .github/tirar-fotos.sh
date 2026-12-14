@@ -84,6 +84,26 @@ foto 5-reabrindo
 quebrou
 
 anotar ""
+
+anotar ""
+anotar "6. o emoji2 saiu mesmo do APK?"
+AAPT=$(ls "$ANDROID_HOME"/build-tools/*/aapt2 2>/dev/null | tail -1)
+if [ -n "$AAPT" ]; then
+  if "$AAPT" dump xmltree --file AndroidManifest.xml menu-facil-celular.apk 2>/dev/null | grep -qi "EmojiCompatInitializer"; then
+    anotar "  NAO: o EmojiCompatInitializer continua declarado no manifesto"
+  else
+    anotar "  SIM: nao ha EmojiCompatInitializer no manifesto do APK"
+  fi
+  anotar "  providers declarados:"
+  "$AAPT" dump xmltree --file AndroidManifest.xml menu-facil-celular.apk 2>/dev/null | grep -A2 -i "E: provider" | grep -i "name" | tee -a "$REGISTRO"
+else
+  anotar "  (aapt2 nao encontrado)"
+fi
+
+anotar ""
+anotar "7. quem esta segurando o provedor de fontes do Google"
+adb shell dumpsys activity providers 2>/dev/null | grep -B3 -A20 "fonts.provider.FontsProvider" | grep -iE "Client|Connections|package|authority|fonts" | head -20 | tee -a "$REGISTRO"
+
 anotar "o que o aplicativo disse ao longo do caminho:"
 adb logcat -d 2>/dev/null | grep -iE "menufacildelivery|AndroidRuntime|chromium" | grep -viE "AppsFilter|NetworkFactory|ConnectivityService" | tail -30 | tee -a "$REGISTRO"
 
