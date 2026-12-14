@@ -1,91 +1,97 @@
 package br.com.menufacildelivery.celular
 
 import android.annotation.SuppressLint
-import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
-import android.content.IntentFilter
+import android.os.Build
 import android.os.Bundle
+import android.view.View
 import android.webkit.CookieManager
+import android.webkit.JavascriptInterface
+import android.webkit.WebResourceError
 import android.webkit.WebResourceRequest
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import androidx.activity.OnBackPressedCallback
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.content.ContextCompat
 import br.com.menufacildelivery.celular.databinding.TelaDoPainelBinding
+import org.json.JSONObject
 
 /**
- * O painel, dentro do aplicativo.
+ * O aplicativo: o painel do MenuFácil, inteiro, numa WebView.
  *
- * Mesmo esquema do Menu Fácil PC: a casca não desenha tela de pedido
- * nenhuma, ela abre o painel do site. Um segundo painel feito aqui
- * envelheceria sozinho a cada mudança no MenuFácil.
+ * Antes havia duas entradas e duas contas. Uma tela nativa trocava e-mail
+ * e senha por um token de impressão; o site, que não conhece esse token,
+ * pedia a sua própria entrada logo em seguida e preenchia sozinho. Duas
+ * telas de login para a mesma conta, e a segunda piscava.
  *
- * O que NÃO é igual ao PC: lá o painel aberto é quem imprime, pela ponte
- * `window.menuFacilApp`. Aqui não -- quem imprime continua sendo o
- * ServicoDaFila, em segundo plano. No Windows a janela fica aberta o dia
- * todo; no Android o sistema congela a WebView com a tela apagada e mata o
- * processo quando quer, e aí o pedido não sairia justamente com o celular
- * no bolso, que é o estado normal de um balcão. Por isso a ponte não é
- * instalada: sem ela o painel se comporta como no navegador e não tenta
- * assumir a impressão.
+ * Agora quem entra é o site, uma vez. O token de impressão sai dessa
+ * mesma sessão, por `/api/impressao/do-celular`, sem ninguém digitar nada
+ * de novo. O serviço de impressão não mudou: ele continua falando por
+ * token, em segundo plano, sem depender desta tela estar aberta.
+ *
+ * A ponte `window.menuFacilApp` do Menu Fácil PC continua fora de
+ * propósito -- no Windows a janela fica aberta o dia todo, no Android o
+ * sistema congela a WebView com a tela apagada.
  */
 class TelaDoPainel : AppCompatActivity() {
 
     private lateinit var tela: TelaDoPainelBinding
     private lateinit var memoria: Memoria
 
-    /** a senha só existe nesta volta, para entrar no site sem digitar de novo */
-    private var emailParaEntrar: String? = null
-    private var senhaParaEntrar: String? = null
+    /** o carregamento sai uma vez só; depois dele a WebView manda na tela */
+    private var jaRevelou = false
 
-    /** entrar sozinho acontece uma vez; errando a senha, quem resolve é o dono */
-    private var jaTentouEntrar = false
+    /** uma volta de cada vez: a página chama onPageFinished mais de uma vez */
+    private var pedindoToken = false
 
-    private val ouvinte = object : BroadcastReceiver() {
-        override fun onReceive(contexto: Context?, intencao: Intent?) = desenharSituacao()
-    }
-
-    @SuppressLint("SetJavaScriptEnabled")
+    @SuppressLint("SetJavaScriptEnabled", "AddJavascriptInterface")
     override fun onCreate(estadoSalvo: Bundle?) {
         super.onCreate(estadoSalvo)
         tela = TelaDoPainelBinding.inflate(layoutInflater)
         setContentView(tela.root)
         memoria = Memoria(this)
 
-        emailParaEntrar = intent.getStringExtra(EXTRA_EMAIL)
-        senhaParaEntrar = intent.getStringExtra(EXTRA_SENHA)
-
-        tela.botaoAjustes.setOnClickListener { finish() }
+        tela.botaoTentar.setOnClickListener { recomecar() }
 
         with(tela.painel.settings) {
             javaScriptEnabled = true
             domStorageEnabled = true
-            // o painel é feito para celular; deixar o site mandar no zoom
-            // evita a página larga com letra miúda
+            // o painel já é feito para celular: deixar o site mandar no
+            // tamanho evita a página larga com letra miúda no aparelho
+            // pequeno, e o conteúdo esticado no grande
             useWideViewPort = false
             loadWithOverviewMode = false
         }
 
-        // a sessão tem de sobreviver a fechar o aplicativo: sem isto o dono
+        // a sessão tem de sobreviver a fechar o aplicativo, senão o dono
         // digitaria a senha toda manhã
         CookieManager.getInstance().setAcceptCookie(true)
         CookieManager.getInstance().setAcceptThirdPartyCookies(tela.painel, true)
 
+        // só a nossa página alcança esta ponte: tudo que não for do
+        // MenuFácil sai para o navegador do celular, logo abaixo
+        tela.painel.addJavascriptInterface(Ponte(), "MenuFacilCelular")
+
         tela.painel.webViewClient = object : WebViewClient() {
             override fun shouldOverrideUrlLoading(visao: WebView?, pedido: WebResourceRequest?): Boolean {
                 val url = pedido?.url ?: return false
-                // o painel abre o WhatsApp do cliente e o cardápio público;
+                // o painel abre o WhatsApp do cliente e o mapa do endereço:
                 // isso é assunto do celular, não desta janela
-                if (url.host?.endsWith("menufacildelivery.com.br") == true) return false
+                if (ehNosso(url.host)) return false
                 runCatching { startActivity(Intent(Intent.ACTION_VIEW, url)) }
                 return true
             }
 
             override fun onPageFinished(visao: WebView?, url: String?) {
-                if (url != null && url.contains("/entrar")) entrarSozinho()
-                desenharSituacao()
+                revelar()
+                cuidarDaConta(url.orEmpty())
+            }
+
+            override fun onReceivedError(visao: WebView?, pedido: WebResourceRequest?, erro: WebResourceError?) {
+                // só a página principal conta; uma imagem que não veio não
+                // é motivo para cobrir o painel com tela de erro
+                if (pedido?.isForMainFrame == true) semInternet()
             }
         }
 
@@ -98,22 +104,10 @@ class TelaDoPainel : AppCompatActivity() {
         if (estadoSalvo == null) tela.painel.loadUrl("${Servidor.ENDERECO}/painel")
     }
 
-    override fun onStart() {
-        super.onStart()
-        ContextCompat.registerReceiver(
-            this,
-            ouvinte,
-            IntentFilter(ServicoDaFila.NOVIDADE),
-            ContextCompat.RECEIVER_NOT_EXPORTED,
-        )
-        desenharSituacao()
-    }
-
     override fun onStop() {
         super.onStop()
-        runCatching { unregisterReceiver(ouvinte) }
-        // a sessão no disco, e não só na memória: o sistema pode matar o
-        // processo a qualquer hora, e o cookie perdido custa um login
+        // o sistema pode matar o processo a qualquer hora, e o cookie
+        // perdido custa um login
         CookieManager.getInstance().flush()
     }
 
@@ -125,75 +119,137 @@ class TelaDoPainel : AppCompatActivity() {
     override fun onRestoreInstanceState(estado: Bundle) {
         super.onRestoreInstanceState(estado)
         tela.painel.restoreState(estado)
+        jaRevelou = false
     }
 
-    /**
-     * A faixa de cima: a única coisa que o painel do site não tem como
-     * dizer. Ele mostra o aparelho ligado porque o servidor o viu; quem
-     * sabe se a impressora respondeu agora é só este aplicativo.
-     */
-    private fun desenharSituacao() {
-        val ligado = memoria.ligado
-        tela.situacao.text = if (ligado) memoria.recado.ifBlank { "Imprimindo" } else "Impressão parada"
-        tela.situacao.setTextColor(
-            ContextCompat.getColor(this, if (ligado) R.color.marca else R.color.apagado)
-        )
-    }
+    // ---------------------------------------------------------- a tela
 
     /**
-     * Preenche a entrada do site com o que o dono acabou de digitar.
+     * Tira o carregamento da frente.
      *
-     * Os dois campos são `defaultValue` no React, não controlados: pôr o
-     * valor direto e pedir o envio ao formulário funciona, e é o mesmo
-     * caminho do dedo humano. A senha nunca é gravada -- veio na intenção,
-     * vale para esta tentativa e some com a tela.
+     * Só depois que a página terminou: até aqui ninguém sabe se o cookie
+     * ainda vale, e revelar antes é mostrar a tela de entrar para quem já
+     * estava logado -- o piscar que havia antes.
      */
-    private fun entrarSozinho() {
-        val email = emailParaEntrar ?: return
-        val senha = senhaParaEntrar ?: return
-        if (jaTentouEntrar) return
-        jaTentouEntrar = true
+    private fun revelar() {
+        if (jaRevelou) return
+        jaRevelou = true
+        tela.carregando.visibility = View.GONE
+    }
 
+    private fun semInternet() {
+        jaRevelou = false
+        tela.carregando.visibility = View.VISIBLE
+        tela.girando.visibility = View.GONE
+        tela.recado.visibility = View.VISIBLE
+        tela.recado.text = "Não consegui falar com o MenuFácil. Veja a internet do celular."
+        tela.botaoTentar.visibility = View.VISIBLE
+    }
+
+    private fun recomecar() {
+        tela.girando.visibility = View.VISIBLE
+        tela.recado.visibility = View.GONE
+        tela.botaoTentar.visibility = View.GONE
+        tela.painel.loadUrl("${Servidor.ENDERECO}/painel")
+    }
+
+    // --------------------------------------------------------- a conta
+
+    private fun ehNosso(host: String?) = host != null && host.endsWith("menufacildelivery.com.br")
+
+    /** `/painel/<id>/...` -- o restaurante que o dono está vendo agora */
+    private fun restauranteDe(url: String): String? =
+        Regex("/painel/([^/?#]+)").find(url)?.groupValues?.get(1)?.takeIf { it != "entrar" }
+
+    /**
+     * O que a página aberta diz sobre a conta.
+     *
+     * Caiu em `/entrar`: a sessão acabou ou o dono saiu. O token de
+     * impressão daquela conta não vale mais, e deixá-lo guardado faria o
+     * serviço bater na porta do servidor para sempre com uma chave morta.
+     *
+     * Está no painel e não há token: é a primeira vez, ou ele acabou de
+     * entrar. Pede o token com a sessão que a página já tem.
+     */
+    private fun cuidarDaConta(url: String) {
+        if (!ehNosso(android.net.Uri.parse(url).host)) return
+
+        if (url.contains("/entrar")) {
+            if (memoria.token != null) {
+                memoria.token = null
+                ServicoDaFila.desligar(this)
+            }
+            return
+        }
+
+        val restaurante = restauranteDe(url) ?: return
+        if (memoria.token == null) pedirToken(restaurante)
+    }
+
+    /**
+     * Pede o token de impressão para o servidor, pela sessão do site.
+     *
+     * O pedido sai de dentro da própria página, e não daqui: assim ele
+     * leva o cookie do dono sem o aplicativo precisar ler cookie nenhum.
+     * A resposta volta pela ponte, porque evaluateJavascript não sabe
+     * esperar promessa -- devolveria um objeto vazio.
+     */
+    private fun pedirToken(restauranteId: String) {
+        if (pedindoToken) return
+        pedindoToken = true
+
+        val aparelho = JSONObject.quote(Build.MODEL ?: "Celular")
         val roteiro = """
             (function () {
-              var tentativas = 0;
-              function entrar() {
-                var u = document.querySelector('input[name="email"]');
-                var s = document.querySelector('input[name="password"]');
-                // a página pode não ter acabado de montar; o formulário
-                // funciona antes do React pegar, mas ele precisa existir
-                if (!u || !s) {
-                  if (tentativas++ < 10) setTimeout(entrar, 300);
-                  return;
-                }
-                u.value = ${aspas(email)};
-                s.value = ${aspas(senha)};
-                u.dispatchEvent(new Event('input', { bubbles: true }));
-                s.dispatchEvent(new Event('input', { bubbles: true }));
-                (u.form || document.querySelector('form')).requestSubmit();
-              }
-              entrar();
+              fetch('/api/impressao/do-celular', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'X-MenuFacil-App': 'celular' },
+                body: JSON.stringify({ restaurante_id: ${JSONObject.quote(restauranteId)}, nome: $aparelho })
+              })
+                .then(function (r) { return r.json(); })
+                .then(function (j) { MenuFacilCelular.token(JSON.stringify(j)); })
+                .catch(function (e) { MenuFacilCelular.token(JSON.stringify({ erro: String(e) })); });
             })();
         """.trimIndent()
         tela.painel.evaluateJavascript(roteiro) { }
+    }
 
-        senhaParaEntrar = null
+    private fun guardarToken(json: String) {
+        pedindoToken = false
+        val resposta = runCatching { JSONObject(json) }.getOrNull() ?: return
+        val token = resposta.optString("token").takeIf { it.isNotBlank() } ?: return
+
+        memoria.token = token
+        memoria.restaurante = resposta.optJSONObject("restaurante")?.optString("nome").orEmpty()
+
+        // sem impressora escolhida o aplicativo não serve para nada, e
+        // esta é a única tela que o painel do site não tem como mostrar
+        if (memoria.impressoraMac == null) {
+            TelaDaImpressora.abrir(this)
+        } else {
+            ServicoDaFila.ligar(this)
+        }
+    }
+
+    /**
+     * A ponte com a página. Um método só, e ele não entrega nada: recebe.
+     *
+     * Só o MenuFácil alcança ela -- qualquer outro endereço sai para o
+     * navegador do celular antes de carregar. Ainda assim a origem é
+     * conferida aqui, porque uma ponte vale para a página inteira.
+     */
+    private inner class Ponte {
+        @JavascriptInterface
+        fun token(json: String) {
+            runOnUiThread {
+                if (ehNosso(android.net.Uri.parse(tela.painel.url.orEmpty()).host)) guardarToken(json)
+            }
+        }
     }
 
     companion object {
-        private const val EXTRA_EMAIL = "email"
-        private const val EXTRA_SENHA = "senha"
-
-        /** o email e a senha só vêm logo depois do dono digitar; depois disso o cookie basta */
-        fun abrir(de: Context, email: String? = null, senha: String? = null) {
-            de.startActivity(
-                Intent(de, TelaDoPainel::class.java)
-                    .putExtra(EXTRA_EMAIL, email)
-                    .putExtra(EXTRA_SENHA, senha)
-            )
+        fun abrir(de: Context) {
+            de.startActivity(Intent(de, TelaDoPainel::class.java))
         }
-
-        /** texto virando literal de JavaScript: o JSON cuida de aspa, barra e acento */
-        private fun aspas(texto: String) = org.json.JSONObject.quote(texto)
     }
 }

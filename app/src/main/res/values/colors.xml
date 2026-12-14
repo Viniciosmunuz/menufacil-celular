@@ -1,8 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
+
+<!-- Os mesmos valores do painel, copiados de globals.css no MenuFacil.
+     O "apagado" estava em #6B7280, que e o cinza do Tailwind e nao o
+     nosso: lado a lado com o painel dava para ver que eram dois apps. -->
 <resources>
-    <!-- as mesmas cores da marca: o laranja do MenuFácil sobre branco -->
     <color name="marca">#F9680B</color>
+    <color name="marca_press">#C94F08</color>
     <color name="fundo">#FFFFFF</color>
     <color name="texto">#1D2026</color>
-    <color name="apagado">#6B7280</color>
+    <color name="apagado">#5B6168</color>
+    <color name="linha">#E2D8C8</color>
 </resources>

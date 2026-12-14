@@ -19,44 +19,16 @@ object Servidor {
 
     const val ENDERECO = "https://menufacildelivery.com.br"
 
-    /** o que o login devolve quando o dono tem mais de um restaurante */
-    class EscolhaDeRestaurante(val opcoes: List<Pair<String, String>>) : Exception("escolha o restaurante")
-
     class ErroDoServidor(val codigo: Int, val recado: String) : Exception(recado)
 
     /**
-     * Entra com e-mail e senha e devolve o token deste aparelho.
+     * O login por e-mail e senha saiu daqui.
      *
-     * A senha não fica guardada em lugar nenhum: vale só para esta chamada.
+     * Quem entra agora e o site, dentro da WebView, e o token de
+     * impressao vem da mesma sessao por /api/impressao/do-celular --
+     * pedido pela propria pagina, que ja tem o cookie. Havia duas telas
+     * de entrar para a mesma conta, e esta rota era a primeira.
      */
-    class Entrada(val token: String, val restaurante: String)
-
-    fun entrar(email: String, senha: String, nome: String, restauranteId: String?): Entrada {
-        val corpo = JSONObject()
-            .put("email", email)
-            .put("senha", senha)
-            .put("nome", nome)
-        if (restauranteId != null) corpo.put("restaurante_id", restauranteId)
-
-        val resposta = fala("POST", "/api/impressao/login", null, corpo)
-
-        // mais de um restaurante: o servidor responde 300 com a lista em vez
-        // do token, e o aplicativo pergunta qual antes de chamar de novo
-        val escolha = resposta.optJSONArray("escolha_restaurante")
-        if (escolha != null) {
-            val opcoes = ArrayList<Pair<String, String>>(escolha.length())
-            for (i in 0 until escolha.length()) {
-                val r = escolha.getJSONObject(i)
-                opcoes.add(r.getString("id") to r.getString("nome"))
-            }
-            throw EscolhaDeRestaurante(opcoes)
-        }
-
-        return Entrada(
-            token = resposta.getString("token"),
-            restaurante = resposta.optJSONObject("restaurante")?.optString("nome").orEmpty(),
-        )
-    }
 
     /** um pedido que ainda não saiu no papel, com a via já montada */
     class PedidoDaFila(val id: String, val numero: Int, val tentativa: Int, val linhas: List<String>)

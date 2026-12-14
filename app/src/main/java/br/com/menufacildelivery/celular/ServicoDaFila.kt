@@ -197,7 +197,7 @@ class ServicoDaFila : Service() {
         val abrir = PendingIntent.getActivity(
             this,
             0,
-            Intent(this, TelaPrincipal::class.java),
+            Intent(this, TelaDaImpressora::class.java),
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
         )
         val construtor = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {

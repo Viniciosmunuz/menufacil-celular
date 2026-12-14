@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!-- Os cantos do painel: --radius-card 1rem e --radius-control 0.75rem. -->
+<resources>
+    <dimen name="canto_cartao">16dp</dimen>
+    <dimen name="canto_botao">12dp</dimen>
+</resources>

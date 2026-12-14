@@ -28,8 +28,12 @@
         android:supportsRtl="false"
         android:theme="@style/Tema.MenuFacil">
 
+        <!-- O aplicativo e o painel: ele abre aqui. A tela de entrar e a
+             do proprio site, dentro desta WebView, e por isso ha uma so.
+
+             singleTask para a notificacao nao empilhar copias da tela. -->
         <activity
-            android:name=".TelaPrincipal"
+            android:name=".TelaDoPainel"
             android:exported="true"
             android:launchMode="singleTask"
             android:screenOrientation="portrait">
@@ -39,10 +43,10 @@
             </intent-filter>
         </activity>
 
-        <!-- o painel do site dentro do aplicativo; a impressao continua
-             no servico, que nao depende desta tela estar aberta -->
+        <!-- a impressora deste celular: o unico ajuste que e do aparelho
+             e nao da conta, entao o painel do site nao tem como mostrar -->
         <activity
-            android:name=".TelaDoPainel"
+            android:name=".TelaDaImpressora"
             android:exported="false"
             android:screenOrientation="portrait" />
 

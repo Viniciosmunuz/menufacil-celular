@@ -2,38 +2,41 @@ package br.com.menufacildelivery.celular
 
 import android.Manifest
 import android.annotation.SuppressLint
+import android.app.Notification
+import android.app.NotificationManager
+import android.app.PendingIntent
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.os.Build
 import android.os.Bundle
-import android.view.View
+import android.webkit.CookieManager
 import android.widget.ArrayAdapter
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
-import br.com.menufacildelivery.celular.databinding.TelaPrincipalBinding
+import androidx.lifecycle.lifecycleScope
+import br.com.menufacildelivery.celular.databinding.TelaDaImpressoraBinding
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import androidx.lifecycle.lifecycleScope
 
 /**
- * Os ajustes do aparelho: a conta, a impressora e o botão de ligar.
+ * A impressora deste celular.
  *
- * Era a única tela, quando o aplicativo só imprimia. Agora ele abre o
- * painel ([TelaDoPainel]) e esta fica atrás, para o que o painel do site
- * não tem como ajustar -- qual impressora Bluetooth é a do balcão.
+ * É a segunda tela, e existe por uma razão só: qual aparelho Bluetooth é a
+ * impressora do balcão é coisa deste celular, não da conta, e o painel do
+ * site não tem como saber.
  *
- * Tela de pedido continua não existindo aqui, de propósito: quem mostra
- * pedido é o painel, e um segundo painel feito em Kotlin envelheceria a
- * cada mudança no MenuFácil.
+ * O login saiu daqui. Quem entra é o site, dentro de [TelaDoPainel], uma
+ * vez -- havia duas telas de entrar para a mesma conta, e esta era a
+ * primeira delas.
  */
-class TelaPrincipal : AppCompatActivity() {
+class TelaDaImpressora : AppCompatActivity() {
 
-    private lateinit var tela: TelaPrincipalBinding
+    private lateinit var tela: TelaDaImpressoraBinding
     private lateinit var memoria: Memoria
 
     /** o serviço avisa que aconteceu alguma coisa, e a tela se redesenha */
@@ -49,7 +52,7 @@ class TelaPrincipal : AppCompatActivity() {
 
     override fun onCreate(estadoSalvo: Bundle?) {
         super.onCreate(estadoSalvo)
-        tela = TelaPrincipalBinding.inflate(layoutInflater)
+        tela = TelaDaImpressoraBinding.inflate(layoutInflater)
         setContentView(tela.root)
         memoria = Memoria(this)
 
@@ -57,19 +60,13 @@ class TelaPrincipal : AppCompatActivity() {
             pedirNotificacao.launch(Manifest.permission.POST_NOTIFICATIONS)
         }
 
-        tela.botaoEntrar.setOnClickListener { entrar(null) }
         tela.botaoSair.setOnClickListener { sair() }
         tela.botaoImpressora.setOnClickListener { escolherImpressora() }
         tela.botaoLigar.setOnClickListener { ligarOuDesligar() }
         tela.botaoTeste.setOnClickListener { imprimirTeste() }
-        tela.botaoPainel.setOnClickListener { TelaDoPainel.abrir(this) }
+        tela.botaoPainel.setOnClickListener { finish() }
 
         desenhar()
-
-        // quem já entrou cai direto no painel: o aplicativo é o painel, e
-        // estes ajustes são a segunda tela. Só na abertura -- voltando do
-        // painel, esta tela fica, senão não haveria como sair dela.
-        if (estadoSalvo == null && memoria.token != null) TelaDoPainel.abrir(this)
     }
 
     override fun onStart() {
@@ -91,10 +88,6 @@ class TelaPrincipal : AppCompatActivity() {
     // ---------------------------------------------------------------- tela
 
     private fun desenhar() {
-        val entrou = memoria.token != null
-        tela.blocoLogin.visibility = if (entrou) View.GONE else View.VISIBLE
-        tela.blocoAparelho.visibility = if (entrou) View.VISIBLE else View.GONE
-
         tela.nomeRestaurante.text = memoria.restaurante.ifBlank { "Restaurante" }
         tela.nomeImpressora.text = memoria.impressoraNome.ifBlank { "Nenhuma impressora escolhida" }
 
@@ -112,59 +105,23 @@ class TelaPrincipal : AppCompatActivity() {
 
     // --------------------------------------------------------------- conta
 
-    private fun entrar(restauranteId: String?) {
-        val email = tela.campoEmail.text.toString().trim()
-        val senha = tela.campoSenha.text.toString()
-        if (email.isEmpty() || senha.isEmpty()) {
-            aviso("Informe o e-mail e a senha do painel.")
-            return
-        }
-
-        tela.botaoEntrar.isEnabled = false
-        tela.botaoEntrar.text = "Entrando…"
-
-        lifecycleScope.launch {
-            try {
-                val entrada = withContext(Dispatchers.IO) {
-                    Servidor.entrar(email, senha, android.os.Build.MODEL ?: "Celular", restauranteId)
-                }
-                memoria.token = entrada.token
-                memoria.restaurante = entrada.restaurante
-                tela.campoSenha.setText("")
-                desenhar()
-                // a senha vai junto só nesta passagem: o painel do site tem
-                // a sua própria entrada, e sem isto o dono digitaria duas
-                // vezes. Dali em diante o cookie resolve.
-                TelaDoPainel.abrir(this@TelaPrincipal, email, senha)
-            } catch (escolha: Servidor.EscolhaDeRestaurante) {
-                perguntarRestaurante(escolha.opcoes)
-            } catch (erro: Servidor.ErroDoServidor) {
-                aviso(erro.recado)
-            } catch (erro: Exception) {
-                aviso("Não consegui falar com o MenuFácil. Veja a internet do celular.")
-            } finally {
-                tela.botaoEntrar.isEnabled = true
-                tela.botaoEntrar.text = "Entrar"
-            }
-        }
-    }
-
-    private fun perguntarRestaurante(opcoes: List<Pair<String, String>>) {
-        val nomes = opcoes.map { it.second }.toTypedArray()
-        AlertDialog.Builder(this)
-            .setTitle("Qual restaurante?")
-            .setItems(nomes) { _, qual -> entrar(opcoes[qual].first) }
-            .show()
-    }
-
+    /**
+     * Sair leva as duas coisas junto: o token de impressão e o cookie do
+     * site. Levar só uma deixaria o aplicativo meio dentro e meio fora --
+     * o painel abrindo logado e o serviço com uma chave morta, ou o
+     * contrário.
+     */
     private fun sair() {
         AlertDialog.Builder(this)
             .setMessage("Sair da conta neste celular? Os pedidos param de ser impressos aqui.")
             .setNegativeButton("Cancelar", null)
             .setPositiveButton("Sair") { _, _ ->
                 ServicoDaFila.desligar(this)
+                semLembrete(this)
                 memoria.esquecer()
-                desenhar()
+                CookieManager.getInstance().removeAllCookies { }
+                CookieManager.getInstance().flush()
+                finish()
             }
             .show()
     }
@@ -209,7 +166,7 @@ class TelaPrincipal : AppCompatActivity() {
             try {
                 withContext(Dispatchers.IO) {
                     Impressora.imprimir(
-                        this@TelaPrincipal,
+                        this@TelaDaImpressora,
                         mac,
                         listOf(
                             "MENUFACIL",
@@ -226,28 +183,69 @@ class TelaPrincipal : AppCompatActivity() {
                     )
                 }
                 aviso("Mandei a página de teste.")
+            } catch (erro: Impressora.SemPermissao) {
+                aviso("O aplicativo precisa da permissão de Bluetooth para imprimir.")
             } catch (erro: Exception) {
-                aviso("A impressora não respondeu. Veja se ela está ligada e pareada.")
+                aviso("Não consegui imprimir. A impressora está ligada e perto?")
             }
         }
     }
 
-    // ---------------------------------------------------------- ligar
-
     private fun ligarOuDesligar() {
         if (memoria.ligado) {
             ServicoDaFila.desligar(this)
-            memoria.ligado = false
-            desenhar()
-            return
+            lembrete(this)
+        } else {
+            if (memoria.impressoraMac == null) {
+                aviso("Escolha a impressora primeiro.")
+                return
+            }
+            ServicoDaFila.ligar(this)
+            semLembrete(this)
+        }
+        desenhar()
+    }
+
+    companion object {
+        private const val LEMBRETE_ID = 42
+
+        fun abrir(de: Context) {
+            de.startActivity(Intent(de, TelaDaImpressora::class.java))
         }
 
-        if (memoria.impressoraMac == null) {
-            aviso("Escolha a impressora antes de começar.")
-            return
+        /**
+         * O aviso de que a impressão está parada.
+         *
+         * Não é enfeite: com a impressão desligada o serviço some, e com
+         * ele some a notificação fixa -- que é por onde se chega nesta
+         * tela. Sem este lembrete, quem desliga a impressão e volta para o
+         * painel fica sem porta nenhuma para ligar de novo.
+         */
+        fun lembrete(de: Context) {
+            val abrir = PendingIntent.getActivity(
+                de,
+                1,
+                Intent(de, TelaDaImpressora::class.java),
+                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+            )
+            val construtor = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                Notification.Builder(de, ServicoDaFila.CANAL)
+            } else {
+                @Suppress("DEPRECATION")
+                Notification.Builder(de)
+            }
+            val aviso = construtor
+                .setSmallIcon(R.drawable.ic_aviso)
+                .setContentTitle("Impressão parada")
+                .setContentText("Toque para ligar de novo.")
+                .setContentIntent(abrir)
+                .setOngoing(true)
+                .build()
+            (de.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager).notify(LEMBRETE_ID, aviso)
         }
-        ServicoDaFila.ligar(this)
-        memoria.ligado = true
-        desenhar()
+
+        fun semLembrete(de: Context) {
+            (de.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager).cancel(LEMBRETE_ID)
+        }
     }
 }

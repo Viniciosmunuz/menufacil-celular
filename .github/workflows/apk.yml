@@ -11,7 +11,10 @@ name: APK
 
 on:
   push:
-    branches: [main]
+    # qualquer ramo compila: sem SDK do Android na maquina do dono, este e
+    # o unico compilador que existe, e esperar a main para descobrir um
+    # erro de digitacao e caro. Publicar continua so na tag.
+    branches: ["**"]
     tags: ["v*"]
   workflow_dispatch:
 
@@ -57,3 +60,56 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           files: menu-facil-celular.apk
+
+  # As fotos das telas, num emulador de verdade.
+  #
+  # Nao ha celular nem emulador na maquina do dono, entao sem isto ninguem
+  # ve como o aplicativo ficou antes de instalar no balcao do restaurante.
+  # As imagens voltam commitadas no proprio ramo, em prints/, porque
+  # artefato do Actions so baixa com conta no GitHub.
+  #
+  # So a mando: emulador custa uns dez minutos e nao precisa rodar a cada
+  # push.
+  fotos:
+    if: github.event_name == 'workflow_dispatch'
+    needs: montar
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: menufacil-celular
+
+      # o emulador so anda com aceleracao; sem isto leva meia hora
+      - name: Liberar o KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Tirar as fotos
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          script: bash .github/tirar-fotos.sh
+
+      - name: Guardar as fotos no ramo
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -f prints/
+          git diff --cached --quiet || git commit -m "Fotos das telas, tiradas no emulador"
+          git push origin HEAD:"$GITHUB_REF_NAME"
